@@ -1186,10 +1186,26 @@
     @media(max-width:760px){.mayak-rail{display:none}.app-shell{gap:0;padding:0}.sidebar,.main-pane{border-radius:0}.mayak-gift-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}.mayak-premium-plans{grid-template-columns:1fr}.mayak-sticker-panel{width:min(460px,calc(100vw - 22px));left:0}.mayak-sticker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mayak-gift-row .message-bubble{width:100%;max-width:100%}.mayak-gift-card-chat{padding:14px}.mayak-gift-card-chat .mayak-gift-art{width:130px;height:130px}.mayak-gift-card-chat .mayak-gift-art svg{width:130px;height:130px}.mayak-support-queue-form{grid-template-columns:1fr}.mayak-settings-tabs{padding-inline:9px}}
     @media(max-width:420px){.mayak-sticker-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.mayak-sticker-choice svg{width:70px}.mayak-gift-showcase{grid-template-columns:repeat(2,minmax(0,1fr))}.mayak-settings-tabs button{padding-inline:8px;font-size:9px}.mayak-premium-plans{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:760px){
-      .mayak-rail{position:fixed;left:8px;right:8px;bottom:max(7px,env(safe-area-inset-bottom));display:flex;flex-direction:row;align-items:center;gap:4px;width:auto;min-width:0;height:58px;padding:4px 6px;border-radius:18px;overflow:hidden;}
-      .mayak-rail-mark{display:none}.mayak-rail-group{display:flex;flex:1;flex-direction:row;justify-content:flex-start;gap:2px;width:auto;min-width:0;overflow:auto;scrollbar-width:none}.mayak-rail-group::-webkit-scrollbar{display:none}
-      .mayak-rail-bottom{display:flex;flex-direction:row;flex:0 0 auto;gap:2px;width:auto;margin:0}.mayak-rail-button{flex:0 0 42px;width:42px;min-height:42px;padding:5px;border-radius:13px}.mayak-rail-button span{display:none!important}
-      body.device-mobile .sidebar{padding-bottom:calc(70px + env(safe-area-inset-bottom))}body.device-mobile .composer-area{padding-bottom:calc(10px + 60px + env(safe-area-inset-bottom))}
+      /* On phones, keep the same icon rail on the left and let its middle section scroll if needed. */
+      body.device-mobile .mayak-rail{position:absolute;z-index:20;top:calc(env(safe-area-inset-top,0px) + 6px);bottom:calc(env(safe-area-inset-bottom,0px) + 6px);left:calc(env(safe-area-inset-left,0px) + 5px);right:auto;display:flex;flex:0 0 50px;flex-direction:column;align-items:center;gap:5px;width:50px;min-width:50px;height:auto;padding:7px 4px;border-radius:19px;overflow:hidden;touch-action:pan-y}
+      body.device-mobile .mayak-rail-mark{display:grid;flex:0 0 38px;width:38px;height:38px;margin:0 0 2px;border-radius:13px;font-size:20px}
+      body.device-mobile .mayak-rail-group{display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:100%;min-width:0;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+      body.device-mobile .mayak-rail-group::-webkit-scrollbar{display:none}
+      body.device-mobile .mayak-rail-bottom{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;gap:3px;width:100%;margin-top:auto}
+      body.device-mobile .mayak-rail-button{flex:0 0 40px;width:40px;min-height:40px;padding:4px;border-radius:13px}
+      body.device-mobile .mayak-rail-button .icon{width:18px;height:18px}
+      body.device-mobile .mayak-rail-button span{display:none!important}
+      body.device-mobile .sidebar,body.device-mobile .main-pane{left:calc(60px + env(safe-area-inset-left,0px));right:0;width:auto;min-width:0}
+      body.device-mobile .sidebar{padding-bottom:0}
+      body.device-mobile .composer-area{padding-bottom:max(10px,env(safe-area-inset-bottom,0px))}
+      /* Preserve the existing compact bottom rail for a narrow, non-touch desktop window. */
+      body:not(.device-mobile) .mayak-rail{position:fixed;left:8px;right:8px;bottom:max(7px,env(safe-area-inset-bottom));display:flex;flex-direction:row;align-items:center;gap:4px;width:auto;min-width:0;height:58px;padding:4px 6px;border-radius:18px;overflow:hidden}
+      body:not(.device-mobile) .mayak-rail-mark{display:none}
+      body:not(.device-mobile) .mayak-rail-group{display:flex;flex:1;flex-direction:row;justify-content:flex-start;gap:2px;width:auto;min-width:0;overflow:auto;scrollbar-width:none}
+      body:not(.device-mobile) .mayak-rail-group::-webkit-scrollbar{display:none}
+      body:not(.device-mobile) .mayak-rail-bottom{display:flex;flex-direction:row;flex:0 0 auto;gap:2px;width:auto;margin:0}
+      body:not(.device-mobile) .mayak-rail-button{flex:0 0 42px;width:42px;min-height:42px;padding:5px;border-radius:13px}
+      body:not(.device-mobile) .mayak-rail-button span{display:none!important}
     }
 
     /* МАЯК · коллекционные подарки: центр чата, стеклянная карточка и живая витрина */
@@ -1535,7 +1551,7 @@
       body.device-mobile .chat-header { position:sticky; top:0; z-index:8; flex:0 0 auto; }
       body.device-mobile .mayak-pinned-messages-bar { position:sticky; top:0; z-index:7; flex:0 0 auto; }
       body.device-mobile .message-list { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
-      body.device-mobile .composer-area { position:sticky; bottom:0; z-index:4; flex:0 0 auto; margin-top:auto; padding-bottom:calc(10px + 60px + env(safe-area-inset-bottom)); transform:none!important; transition:none!important; }
+      body.device-mobile .composer-area { position:sticky; bottom:0; z-index:4; flex:0 0 auto; margin-top:auto; padding-bottom:max(10px,env(safe-area-inset-bottom)); transform:none!important; transition:none!important; }
     }
 
     /* Small, readable attachment cards for shared coordinates. */
@@ -8697,5 +8713,5 @@ for(const spec of [
 
 </script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a633195bfc08fdc9',t:'MTc5NjEzODY2OQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a633195bfc08fdc9',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
